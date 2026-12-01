@@ -16,7 +16,7 @@ on:
       extensions:
         description: PHP extensions to enable
         type: string
-        default: bcmath, json, mbstring
+        default: bcmath, json, mbstring, pdo, pdo_pgsql
 permissions:
   contents: read
 jobs:
@@ -26,6 +26,23 @@ jobs:
       fail-fast: false
       matrix:
         php: ${{ fromJSON(inputs.php-versions) }}
+    # PostgreSQL is the only Foundation v1 database (P13). Packages without integration tests ignore it.
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: silokit_ci
+          POSTGRES_PASSWORD: silokit_ci
+          POSTGRES_DB: postgres
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U silokit_ci"
+          --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      SILOKIT_TEST_PG_DSN: pgsql:host=localhost;port=5432;dbname=postgres
+      SILOKIT_TEST_PG_USER: silokit_ci
+      SILOKIT_TEST_PG_PASSWORD: silokit_ci
+      SILOKIT_REQUIRE_PG: "1"
     steps:
       - uses: actions/checkout@v4
       - name: Read pinned contracts commit
