@@ -34,7 +34,7 @@ We're building the foundation first, in a locked order, and proving each stage b
 | --- | --- |
 | Architecture | Ratified (spec v12.1.1, 1 Dec 2026) |
 | Contracts | **0.2.0 draft**: OpenAPI, JSON Schemas, state machines, conformance tests |
-| PHP SDK | Not started. Next: `module-core-contracts`, then `module-core` |
+| PHP SDK | **In progress**: `module-core-contracts` conforms to contracts 0.2.0; `module-core` next |
 | Next milestone | **Developer Foundation v1**: contracts, PHP Core, security, financial engine, a working marketplace example |
 | Real money | **Not supported.** Live payments stay technically blocked until independent reviews, legal review and recovery testing are complete |
 
