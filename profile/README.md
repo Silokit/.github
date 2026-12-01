@@ -34,7 +34,7 @@ We're building the foundation first, in a locked order, and proving each stage b
 | --- | --- |
 | Architecture | Ratified (spec v12.1.1, 1 Dec 2026) |
 | Contracts | **0.2.0 draft**: OpenAPI, JSON Schemas, state machines, conformance tests |
-| PHP SDK | **In progress**: `module-core-contracts` conforms to contracts 0.2.0; `module-core` next |
+| PHP SDK | **In progress**: `module-core-contracts` conforms to contracts 0.2.0; `module-core` has Policy, the Module Registry and the facade |
 | Next milestone | **Developer Foundation v1**: contracts, PHP Core, security, financial engine, a working marketplace example |
 | Real money | **Not supported.** Live payments stay technically blocked until independent reviews, legal review and recovery testing are complete |
 
@@ -46,6 +46,8 @@ Nothing here is production software yet.
 | --- | --- |
 | [contracts](https://github.com/Silokit/contracts) | The source of truth: API, schemas, events and lifecycles every SDK must follow |
 | [docs](https://github.com/Silokit/docs) | Vision, architecture, decisions and governance |
+| [module-core-contracts](https://github.com/Silokit/module-core-contracts) | PHP contracts: value objects, lifecycles, error codes, interfaces |
+| [module-core](https://github.com/Silokit/module-core) | PHP Core: the facade apps import, Module Registry, Policy |
 
 More repositories will follow the build order: one repository per PHP package (`module-core-contracts`, `module-core`, `module-security` …), then Flutter and React SDKs,
 the MCP server, modules, other language SDKs and SiloKit Cloud.
