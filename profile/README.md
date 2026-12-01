@@ -34,7 +34,7 @@ We're building the foundation first, in a locked order, and proving each stage b
 | --- | --- |
 | Architecture | Ratified (spec v12.1.1, 1 Dec 2026) |
 | Contracts | **0.2.0 draft**: OpenAPI, JSON Schemas, state machines, conformance tests |
-| PHP SDK | **In progress**: `module-core-contracts` conforms to contracts 0.2.0. `module-core` has Silo isolation, Policy, audit (hash-chained, signed checkpoints), idempotency, the outbox and event delivery, the Silo lifecycle and restore. Database code is written; its PostgreSQL tests haven't run yet |
+| PHP SDK | **In progress**: `module-core-contracts` conforms to contracts 0.2.0. `module-core` has Silo isolation, Policy, audit (hash-chained, signed checkpoints), idempotency, the outbox and event delivery, the Silo lifecycle and restore. All of it passes against PostgreSQL 16 |
 | Next milestone | **Developer Foundation v1**: contracts, PHP Core, security, financial engine, a working marketplace example |
 | Real money | **Not supported.** Live payments stay technically blocked until independent reviews, legal review and recovery testing are complete |
 
