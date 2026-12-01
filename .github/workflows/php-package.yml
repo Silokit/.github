@@ -1,0 +1,65 @@
+# Shared CI for every SiloKit PHP package repository (amendment v12.1.3, D27).
+# Call it from a package repo:
+#
+#   jobs:
+#     ci:
+#       uses: Silokit/.github/.github/workflows/php-package.yml@main
+#
+name: php-package
+on:
+  workflow_call:
+    inputs:
+      php-versions:
+        description: JSON list of PHP versions to test
+        type: string
+        default: '["8.2", "8.3", "8.4"]'
+      extensions:
+        description: PHP extensions to enable
+        type: string
+        default: bcmath, json, mbstring
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        php: ${{ fromJSON(inputs.php-versions) }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Read pinned contracts commit
+        id: lock
+        run: echo "commit=$(jq -r .commit contracts.lock.json)" >> "$GITHUB_OUTPUT"
+      - name: Check out pinned contracts
+        uses: actions/checkout@v4
+        with:
+          repository: Silokit/contracts
+          ref: ${{ steps.lock.outputs.commit }}
+          path: .contracts
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+          extensions: ${{ inputs.extensions }}
+          coverage: none
+      - run: composer validate --strict
+      - run: composer install --no-interaction --no-progress
+      - run: composer test
+
+  contracts-pin:
+    name: contracts pin is current
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compare pin with latest contracts release
+        run: |
+          pinned=$(jq -r .version contracts.lock.json)
+          latest=$(git ls-remote --tags --refs https://github.com/Silokit/contracts.git 'v*' \
+            | sed 's#.*refs/tags/v##' | sort -V | tail -n1)
+          if [ -z "$latest" ]; then
+            echo "::notice::No contracts release tags found yet."
+          elif [ "$pinned" != "$latest" ]; then
+            echo "::warning title=Contracts pin behind::Pinned contracts $pinned; latest release is $latest. Update contracts.lock.json and re-run conformance."
+          else
+            echo "Pinned contracts $pinned is the latest release."
+          fi

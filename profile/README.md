@@ -47,7 +47,7 @@ Nothing here is production software yet.
 | [contracts](https://github.com/Silokit/contracts) | The source of truth: API, schemas, events and lifecycles every SDK must follow |
 | [docs](https://github.com/Silokit/docs) | Vision, architecture, decisions and governance |
 
-More repositories will follow the build order: the PHP SDK monorepo, then Flutter and React SDKs,
+More repositories will follow the build order: one repository per PHP package (`module-core-contracts`, `module-core`, `module-security` …), then Flutter and React SDKs,
 the MCP server, modules, other language SDKs and SiloKit Cloud.
 
 ## Who it's for
