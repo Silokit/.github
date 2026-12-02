@@ -48,7 +48,8 @@ Nothing here is production software yet.
 | [docs](https://github.com/Silokit/docs) | Vision, architecture, decisions and governance |
 | [module-core-contracts](https://github.com/Silokit/module-core-contracts) | PHP contracts: value objects, lifecycles, error codes, interfaces |
 | [module-core](https://github.com/Silokit/module-core) | PHP Core: the facade apps import, Module Registry, Policy |
-| [module-security](https://github.com/Silokit/module-security) | Sniffer Dog: freezes with enforced authority (Gate 2, in progress) |
+| [module-security](https://github.com/Silokit/module-security) | Sniffer Dog: freezes, emergency controls, runtime detection, install and supply-chain scanning (Gate 2, in progress) |
+| [module-ecommerce](https://github.com/Silokit/module-ecommerce) | Financial engine: the Ledger so far; wallets, escrow and payments next (Gate 2, in progress, no real money) |
 
 More repositories will follow the build order: one repository per PHP package (`module-core-contracts`, `module-core`, `module-security` …), then Flutter and React SDKs,
 the MCP server, modules, other language SDKs and SiloKit Cloud.
