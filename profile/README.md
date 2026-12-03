@@ -34,7 +34,7 @@ We're building the foundation first, in a locked order, and proving each stage b
 | --- | --- |
 | Architecture | Ratified (spec v12.1.1, 1 Dec 2026) |
 | Contracts | **0.2.0 draft**: OpenAPI, JSON Schemas, state machines, conformance tests |
-| PHP SDK | **In progress**: `module-core-contracts` conforms to contracts 0.2.0. `module-core` has Silo isolation, Policy, audit (hash-chained, signed checkpoints), idempotency, the outbox and event delivery, the Silo lifecycle and restore. All of it passes against PostgreSQL 16. **Gate 2's acceptance test passes**: a complete simulated sale, partial settlement and recovery; fees and chargebacks await decisions |
+| PHP SDK | **In progress**: `module-core-contracts` conforms to contracts 0.2.0. `module-core` has Silo isolation, Policy, audit (hash-chained, signed checkpoints), idempotency, the outbox and event delivery, the Silo lifecycle and restore. All of it passes against PostgreSQL 16. **Gate 2 passes**: a complete simulated sale, partial settlement and recovery, fees and chargebacks, with all 14 Gate 2 proof tests met. Next: the marketplace example (Developer Foundation v1) and Gates 3 and 4 |
 | Next milestone | **Developer Foundation v1**: contracts, PHP Core, security, financial engine, a working marketplace example |
 | Real money | **Not supported.** Live payments stay technically blocked until independent reviews, legal review and recovery testing are complete |
 
@@ -48,8 +48,8 @@ Nothing here is production software yet.
 | [docs](https://github.com/Silokit/docs) | Vision, architecture, decisions and governance |
 | [module-core-contracts](https://github.com/Silokit/module-core-contracts) | PHP contracts: value objects, lifecycles, error codes, interfaces |
 | [module-core](https://github.com/Silokit/module-core) | PHP Core: the facade apps import, Module Registry, Policy |
-| [module-security](https://github.com/Silokit/module-security) | Sniffer Dog: freezes, emergency controls, runtime detection, install and supply-chain scanning (Gate 2, in progress) |
-| [module-ecommerce](https://github.com/Silokit/module-ecommerce) | Financial engine and commerce: Ledger, wallets, escrow with evidence and disputes, orders, test-mode payments, withdrawals, reconciliation (Gate 2; no real money) |
+| [module-security](https://github.com/Silokit/module-security) | Sniffer Dog: freezes, emergency controls, runtime detection, install and supply-chain scanning (Gate 2, passed) |
+| [module-ecommerce](https://github.com/Silokit/module-ecommerce) | Financial engine and commerce: Ledger, wallets, escrow with evidence and disputes, orders, test-mode payments, withdrawals, reconciliation, fees, chargebacks (Gate 2, passed; no real money) |
 
 More repositories will follow the build order: one repository per PHP package (`module-core-contracts`, `module-core`, `module-security` …), then Flutter and React SDKs,
 the MCP server, modules, other language SDKs and SiloKit Cloud.
