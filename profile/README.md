@@ -47,12 +47,12 @@ We're building the foundation first, in a locked order, and proving each stage b
 
 | | |
 | --- | --- |
-| Architecture | Ratified (spec v12.1.1, 1 Dec 2026). The 19 platform modules from SK-ARCH-13 were approved on 3 Dec 2026 ([D36](https://github.com/Silokit/docs/blob/main/decisions.md#d36)) |
+| Architecture | Ratified (spec v12.1.1, 1 Dec 2026). The 19 platform modules from SK-ARCH-13 were approved on 3 Dec 2026 ([D37](https://github.com/Silokit/docs/blob/main/decisions.md#d37)) |
 | Contracts | **0.2.0 draft**: OpenAPI, JSON Schemas, state machines, conformance tests |
 | PHP SDK | **In progress**: `module-core-contracts` conforms to contracts 0.2.0. `module-core` has Silo isolation, Policy, audit (hash-chained, signed checkpoints), idempotency, the outbox and event delivery, the Silo lifecycle and restore. All of it passes against PostgreSQL 16. **Gates 1 and 2 pass**: a complete simulated sale, partial settlement and recovery, fees and chargebacks, with all 14 Gate 2 proof tests met |
 | Now building | **`module-domain`** (Gate 3): domains, DNS changes under approval, domain connections, readiness checks |
 | Scaffolded | 19 module skeletons (channels, communications, gateway, observability, storage, cache, content delivery, infrastructure, database, networking, backup, disaster recovery, conversation, memory, context, agent, workflow, evidence, configuration). Each has a README with its purpose, boundaries and where to start; none is built yet |
-| On hold | The marketplace example and `module-gigs` are paused (BDFL, 3 Dec 2026). How that changes Developer Foundation v1 is [open](https://github.com/Silokit/docs/blob/main/open-items.md) |
+| Marketplace example | A **thin app** is built ([D36](https://github.com/Silokit/docs/blob/main/decisions.md#d36)): it installs SiloKit with Composer, boots from `silokit.yaml` and runs a complete simulated sale through the facade, tested on PostgreSQL in CI. `module-gigs` is deferred, so Gate 3 stays open |
 | Real money | **Not supported.** Live payments stay technically blocked until independent reviews, legal review and recovery testing are complete |
 
 Nothing here is production software yet.
@@ -63,6 +63,7 @@ Nothing here is production software yet.
 | --- | --- |
 | [contracts](https://github.com/Silokit/contracts) | The source of truth: API, schemas, events and lifecycles every SDK must follow |
 | [docs](https://github.com/Silokit/docs) | Vision, architecture, decisions and governance |
+| [examples](https://github.com/Silokit/examples) | The thin marketplace example: a simulated sale on SiloKit, end to end |
 | [module-core-contracts](https://github.com/Silokit/module-core-contracts) | PHP contracts: value objects, lifecycles, error codes, interfaces |
 | [module-core](https://github.com/Silokit/module-core) | PHP Core: the facade apps import, Module Registry, Policy |
 | [module-security](https://github.com/Silokit/module-security) | Sniffer Dog: freezes, emergency controls, runtime detection, install and supply-chain scanning (Gate 2, passed) |
